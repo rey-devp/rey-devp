@@ -270,9 +270,33 @@ main {
 
 .hero-desc {
     color: var(--text-secondary);
-    margin-bottom: 32px;
+    margin-bottom: 24px;
     max-width: 500px;
     font-size: 1.05rem;
+}
+
+.hero-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.status-badge i {
+    color: var(--accent-start);
+    font-size: 1.1rem;
 }
 
 .hero-cta {
@@ -545,6 +569,65 @@ main {
 .timeline-content p {
     color: var(--text-secondary);
     font-size: 0.95rem;
+}
+
+/* === Certificates Section === */
+.certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.cert-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 24px;
+    transition: var(--transition);
+}
+
+.cert-card:hover {
+    box-shadow: 0 0 20px rgba(96, 165, 250, 0.2);
+}
+
+.cert-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: rgba(96, 165, 250, 0.1);
+    border-radius: 12px;
+    color: var(--accent-start);
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.cert-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.cert-info h3 {
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+    color: var(--text-primary);
+}
+
+.cert-info p {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+}
+
+.cert-badge {
+    align-self: flex-start;
+    background: rgba(129, 140, 248, 0.15);
+    color: var(--accent-end);
+    padding: 4px 10px;
+    border-radius: 16px;
+    font-size: 0.75rem;
+    font-weight: 600;
 }
 
 /* === Contact Section === */
