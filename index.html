@@ -6,11 +6,11 @@
     <title>Portofolio | Raihan Aditya Hermawan</title>
     <!-- Favicon -->
     <link rel="icon" href="assets/logo_adit.png" type="image/png">
-    <link rel="stylesheet" href="style.css?v=1.1">
-    <!-- Google Fonts: Inter -->
+    <link rel="stylesheet" href="style.css?v=1.2">
+    <!-- Google Fonts: Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <!-- Devicon for Brand Logos -->
@@ -20,18 +20,7 @@
     <!-- Navbar -->
     <nav id="navbar">
         <div class="nav-container">
-            <a href="#" class="logo" style="display: flex; align-items: center; gap: 8px;">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="3" y="3" width="18" height="18" rx="4" stroke="url(#logoGrad)" stroke-width="2"/>
-                    <path d="M8 12L12 8L16 12" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M12 16V8" stroke="url(#logoGrad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <defs>
-                        <linearGradient id="logoGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="#60a5fa" />
-                            <stop offset="1" stop-color="#818cf8" />
-                        </linearGradient>
-                    </defs>
-                </svg>
+            <a href="#" class="logo">
                 adit<span>.</span>
             </a>
             <ul class="nav-links">
@@ -69,7 +58,6 @@
                 <div class="image-wrapper">
                     <img src="assets/profile.jpeg" alt="Foto Profil" style="object-position: center;">
                 </div>
-                <div class="glow-bg"></div>
             </div>
         </section>
 
@@ -77,21 +65,20 @@
         <section id="about" class="section">
             <div class="section-header">
                 <h2>Tentang Saya</h2>
-                <div class="line"></div>
             </div>
             <div class="about-grid">
-                <div class="about-card glass">
+                <div class="about-card brutal-card">
                     <i class="ph ph-user-circle text-accent"></i>
                     <h3>Siapa Saya?</h3>
                     <p>Hai haiii, Kenalin saya Raihan Aditya Hermawan, mahasiswa jurusan D4 Teknik Informatika di Universitas Logistik & Bisnis Internasional. Saya memiliki minat besar dalam pengembangan teknologi web modern dan penciptaan solusi perangkat lunak yang mempermudah kehidupan orang banyak.</p>
                 </div>
                 <div class="stats-grid">
-                    <div class="stat-card glass">
-                        <h3 class="gradient-text">2+</h3>
+                    <div class="stat-card brutal-card">
+                        <h3>2+</h3>
                         <p>2023-Sekarang</p>
                     </div>
-                    <div class="stat-card glass">
-                        <h3 class="gradient-text">10+</h3>
+                    <div class="stat-card brutal-card">
+                        <h3>10+</h3>
                         <p>Proyek Selesai</p>
                     </div>
                 </div>
@@ -102,34 +89,33 @@
         <section id="skills" class="section">
             <div class="section-header">
                 <h2>Keahlian</h2>
-                <div class="line"></div>
             </div>
             <div class="skills-grid">
-                <div class="skill-card glass">
+                <div class="skill-card brutal-card">
                     <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg" alt="Golang Logo" />
                     <span>Golang</span>
                 </div>
-                <div class="skill-card glass">
+                <div class="skill-card brutal-card">
                     <i class="devicon-javascript-plain colored"></i>
                     <span>JavaScript</span>
                 </div>
-                <div class="skill-card glass">
+                <div class="skill-card brutal-card">
                     <i class="devicon-laravel-original colored"></i>
                     <span>Laravel</span>
                 </div>
-                <div class="skill-card glass">
+                <div class="skill-card brutal-card">
                     <i class="devicon-express-original" style="color: var(--text-primary);"></i>
                     <span>Express JS</span>
                 </div>
-                <div class="skill-card glass">
+                <div class="skill-card brutal-card">
                     <i class="devicon-mongodb-plain colored"></i>
                     <span>MongoDB</span>
                 </div>
-                <div class="skill-card glass">
+                <div class="skill-card brutal-card">
                     <i class="devicon-react-original colored"></i>
                     <span>React JS</span>
                 </div>
-                <div class="skill-card glass">
+                <div class="skill-card brutal-card">
                     <i class="devicon-vercel-original" style="color: var(--text-primary);"></i>
                     <span>Vercel</span>
                 </div>
@@ -140,12 +126,10 @@
         <section id="projects" class="section">
             <div class="section-header">
                 <h2>Proyek Unggulan</h2>
-                <div class="line"></div>
             </div>
             <div class="projects-grid">
                 <!-- Project 1 -->
-                <div class="project-card glass">
-                    <!-- <div class="project-img-placeholder">Thumbnail Proyek 1</div> -->
+                <div class="project-card brutal-card">
                     <div class="project-info">
                         <h3>Chatbot Kawai</h3>
                         <p>Aplikasi antarmuka chatbot interaktif berbasis web yang dibangun untuk melayani interaksi pengguna secara cerdas dan responsif.</p>
@@ -158,8 +142,7 @@
                     </div>
                 </div>
                 <!-- Project 2 -->
-                <div class="project-card glass">
-                    <!-- <div class="project-img-placeholder">Thumbnail Proyek 2</div> -->
+                <div class="project-card brutal-card">
                     <div class="project-info">
                         <h3>Webstore LumYena Store</h3>
                         <p>Platform e-commerce toko online untuk mengelola produk dan penjualan dengan sistem manajemen data yang efisien.</p>
@@ -178,13 +161,12 @@
         <section id="experience" class="section">
             <div class="section-header">
                 <h2>Pengalaman</h2>
-                <div class="line"></div>
             </div>
             <div class="timeline">
                 <!-- Kuliah -->
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-content glass">
+                    <div class="timeline-content brutal-card">
                         <h3>Mahasiswa Teknik Informatika</h3>
                         <span class="timeline-date">2023 - Sekarang (Semester 6) | Universitas Logistik & Bisnis Internasional</span>
                         <p>Aktif mengikuti perkuliahan dengan fokus pada pengembangan perangkat lunak. Terlibat dalam berbagai proyek akademik untuk mengasah kemampuan pemrograman dan pemecahan masalah secara terstruktur.</p>
@@ -193,7 +175,7 @@
                 <!-- Organisasi -->
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-content glass">
+                    <div class="timeline-content brutal-card">
                         <h3>Staf Hubungan Masyarakat (Humas) - Ospek Jurusan</h3>
                         <span class="timeline-date">2025 - 2026 Awal | Himpunan Mahasiswa Jurusan</span>
                         <p>Bertanggung jawab mengelola jalur komunikasi kepanitiaan. Merancang dan mendistribusikan jaringan komunikasi (jarkom) secara efektif untuk memastikan seluruh informasi acara tersampaikan dengan jelas dan tepat waktu.</p>
@@ -202,7 +184,7 @@
                 <!-- Magang -->
                 <div class="timeline-item">
                     <div class="timeline-dot"></div>
-                    <div class="timeline-content glass">
+                    <div class="timeline-content brutal-card">
                         <h3>Praktik Kerja Lapangan (Multimedia)</h3>
                         <span class="timeline-date">2022 (3 Bulan) | Percetakan Attaya Namlea</span>
                         <p>Mendapatkan pengalaman langsung di industri kreatif dengan membantu operasional percetakan sehari-hari. Mengembangkan keterampilan desain, kolaborasi tim, dan adaptasi dalam lingkungan kerja profesional.</p>
@@ -215,10 +197,9 @@
         <section id="certificates" class="section">
             <div class="section-header">
                 <h2>Sertifikat</h2>
-                <div class="line"></div>
             </div>
             <div class="certificates-grid">
-                <a href="sertifikat/Codeacademy certificate.pdf" target="_blank" class="cert-card glass">
+                <a href="sertifikat/Codeacademy certificate.pdf" target="_blank" class="cert-card brutal-card">
                     <div class="cert-icon">
                         <i class="ph ph-certificate"></i>
                     </div>
@@ -228,7 +209,7 @@
                         <span class="cert-badge">Programming</span>
                     </div>
                 </a>
-                <a href="sertifikat/clmsCertificate.pdf" target="_blank" class="cert-card glass">
+                <a href="sertifikat/clmsCertificate.pdf" target="_blank" class="cert-card brutal-card">
                     <div class="cert-icon">
                         <i class="ph ph-certificate"></i>
                     </div>
@@ -238,16 +219,6 @@
                         <span class="cert-badge">Programming</span>
                     </div>
                 </a>
-                <a href="sertifikat/sertifikat_TOEFL.pdf" target="_blank" class="cert-card glass">
-                    <div class="cert-icon">
-                        <i class="ph ph-globe"></i>
-                    </div>
-                    <div class="cert-info">
-                        <h3>Sertifikat TOEFL</h3>
-                        <p>English Proficiency</p>
-                        <span class="cert-badge">Language</span>
-                    </div>
-                </a>
             </div>
         </section>
 
@@ -255,16 +226,15 @@
         <section id="contact" class="section">
             <div class="section-header">
                 <h2>Hubungi Saya</h2>
-                <div class="line"></div>
             </div>
-            <div class="contact-container glass">
+            <div class="contact-container brutal-card">
                 <div class="contact-info">
                     <h3>Mari Bekerja Sama</h3>
                     <p>Punya proyek menarik atau pertanyaan? Jangan ragu untuk menghubungi saya melalui pesan atau media sosial.</p>
                     <div class="social-links">
-                        <a href="mailto:rey.devp@gmail.com" class="social-icon" aria-label="Email" target="_blank"><i class="ph ph-envelope-simple"></i></a>
-                        <a href="https://github.com/rey-devp" class="social-icon" aria-label="GitHub" target="_blank"><i class="ph ph-github-logo"></i></a>
-                        <a href="https://www.linkedin.com/in/raihan-aditya-hermawan-99a9a3328/" class="social-icon" aria-label="LinkedIn" target="_blank"><i class="ph ph-linkedin-logo"></i></a>
+                        <a href="mailto:rey.devp@gmail.com" class="social-icon brutal-card" aria-label="Email" target="_blank"><i class="ph ph-envelope-simple"></i></a>
+                        <a href="https://github.com/rey-devp" class="social-icon brutal-card" aria-label="GitHub" target="_blank"><i class="ph ph-github-logo"></i></a>
+                        <a href="https://www.linkedin.com/in/raihan-aditya-hermawan-99a9a3328/" class="social-icon brutal-card" aria-label="LinkedIn" target="_blank"><i class="ph ph-linkedin-logo"></i></a>
                     </div>
                 </div>
                 <form class="contact-form" id="contactForm">
@@ -278,7 +248,7 @@
                     <div class="form-group">
                         <textarea name="message" rows="4" placeholder="Pesan Anda" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary w-full" id="submitBtn">Kirim Pesan <i class="ph ph-paper-plane-right"></i></button>
+                    <button type="submit" class="btn btn-primary w-full brutal-card" id="submitBtn">Kirim Pesan <i class="ph ph-paper-plane-right"></i></button>
                 </form>
             </div>
         </section>
@@ -286,7 +256,7 @@
 
     <!-- Footer -->
     <footer>
-        <p>&copy; 2026 Raihan Aditya Hermawan</i></p>
+        <p>&copy; 2026 Raihan Aditya Hermawan</p>
     </footer>
 
     <!-- SweetAlert2 -->

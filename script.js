@@ -109,10 +109,14 @@ if (contactForm) {
                     title: 'Berhasil!',
                     text: 'Pesan Anda telah terkirim. Terima kasih!',
                     icon: 'success',
-                    background: '#1e293b', // Menyesuaikan dark theme --bg-secondary
-                    color: '#f8fafc',      // Menyesuaikan --text-primary
-                    confirmButtonColor: '#60a5fa', // Menyesuaikan --accent-start
-                    iconColor: '#60a5fa'
+                    background: '#ffffff',
+                    color: '#1a1a1a',
+                    confirmButtonColor: '#FFD700',
+                    iconColor: '#4ECDC4',
+                    customClass: {
+                        popup: 'brutal-card',
+                        confirmButton: 'btn btn-primary brutal-card'
+                    }
                 });
                 contactForm.reset();
             } else {
@@ -124,9 +128,13 @@ if (contactForm) {
                 title: 'Gagal!',
                 text: 'Terjadi kesalahan saat mengirim pesan. Pastikan internet Anda aktif atau coba lagi nanti.',
                 icon: 'error',
-                background: '#1e293b',
-                color: '#f8fafc',
-                confirmButtonColor: '#818cf8' // --accent-end
+                background: '#ffffff',
+                color: '#1a1a1a',
+                confirmButtonColor: '#FF6B6B',
+                customClass: {
+                    popup: 'brutal-card',
+                    confirmButton: 'btn btn-primary brutal-card'
+                }
             });
         })
         .finally(() => {
