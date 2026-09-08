@@ -90,7 +90,7 @@ if (contactForm) {
         
         // Disable button and show loading text
         const originalBtnText = submitBtn.innerHTML;
-        submitBtn.innerHTML = 'Mengirim...';
+        submitBtn.innerHTML = 'Sending...';
         submitBtn.disabled = true;
 
         const formData = new FormData(this);
@@ -106,8 +106,8 @@ if (contactForm) {
         .then(data => {
             if(data.success === "true" || data.success === true) {
                 Swal.fire({
-                    title: 'Berhasil!',
-                    text: 'Pesan Anda telah terkirim. Terima kasih!',
+                    title: 'Success!',
+                    text: 'Your message has been sent. Thank you!',
                     icon: 'success',
                     background: '#ffffff',
                     color: '#1a1a1a',
@@ -120,13 +120,13 @@ if (contactForm) {
                 });
                 contactForm.reset();
             } else {
-                throw new Error('Gagal mengirim');
+                throw new Error('Failed to send');
             }
         })
         .catch(error => {
             Swal.fire({
-                title: 'Gagal!',
-                text: 'Terjadi kesalahan saat mengirim pesan. Pastikan internet Anda aktif atau coba lagi nanti.',
+                title: 'Failed!',
+                text: 'An error occurred while sending the message. Please ensure your internet is active or try again later.',
                 icon: 'error',
                 background: '#ffffff',
                 color: '#1a1a1a',
