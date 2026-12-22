@@ -1,0 +1,191 @@
+---
+import Icon from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
+import { site, socials } from '../data/site';
+---
+
+<section id="contact" class="border-b border-border/60 bg-muted/20">
+  <div class="mx-auto max-w-5xl px-4 py-14 sm:px-6 lg:px-0">
+    <SectionHeader
+      eyebrow="Contact"
+      title="Let's work together"
+      description="Share a few lines about your project, product, or idea. I typically respond within two business days."
+    />
+
+    <div class="grid gap-8 md:grid-cols-[1fr_1.2fr]">
+      <div class="space-y-6" data-reveal>
+        <p class="max-w-md text-xs leading-relaxed text-muted-foreground">
+          Have an interesting project or a question? Reach me through the form, or directly
+          through one of these channels.
+        </p>
+        <div class="space-y-0">
+          <a
+            href={`mailto:${site.email}`}
+            class="group flex items-center justify-between border-b border-border/60 py-3 text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <span class="flex items-center gap-3">
+              <Icon name="mail" class="h-3.5 w-3.5" />
+              Email
+            </span>
+            <span class="flex items-center gap-2 text-foreground">
+              {site.email}
+              <Icon
+                name="arrow-up-right"
+                class="h-3 w-3 transition-transform group-hover:-translate-y-px group-hover:translate-x-px"
+              />
+            </span>
+          </a>
+          {
+            socials
+              .filter((social) => !social.href.startsWith('mailto:'))
+              .map((social) => (
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  class="group flex items-center justify-between border-b border-border/60 py-3 text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  <span class="flex items-center gap-3">
+                    <Icon name={social.icon} class="h-3.5 w-3.5" />
+                    {social.label}
+                  </span>
+                  <Icon
+                    name="arrow-up-right"
+                    class="h-3 w-3 text-foreground transition-transform group-hover:-translate-y-px group-hover:translate-x-px"
+                  />
+                </a>
+              ))
+          }
+        </div>
+        <p class="flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">
+          <Icon name="map-pin" class="h-3 w-3" />
+          {site.location}, Indonesia
+        </p>
+      </div>
+
+      <div data-reveal>
+        <div
+          class="rounded-xl border border-border/70 bg-background/70 p-5 shadow-[0_18px_60px_rgba(0,0,0,0.08)] dark:shadow-[0_18px_60px_rgba(0,0,0,0.22)]"
+        >
+          <form id="contactForm" class="grid gap-4 sm:grid-cols-2">
+            <input type="hidden" name="_next" value="https://rey-devp.github.io/rey-devp/" />
+            <div class="space-y-1.5">
+              <label
+                for="name"
+                class="text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">Name</label
+              >
+              <input
+                id="name"
+                name="name"
+                type="text"
+                required
+                placeholder="Your name"
+                class="h-9 w-full min-w-0 rounded-md border border-border/70 bg-background/80 px-3 text-xs shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              />
+            </div>
+            <div class="space-y-1.5">
+              <label
+                for="email"
+                class="text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">Email</label
+              >
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                placeholder="you@example.com"
+                class="h-9 w-full min-w-0 rounded-md border border-border/70 bg-background/80 px-3 text-xs shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              />
+            </div>
+            <div class="space-y-1.5 sm:col-span-2">
+              <label
+                for="message"
+                class="text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground"
+                >Message</label
+              >
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                required
+                placeholder="Share context, timelines, and any links that might help."
+                class="min-h-24 w-full rounded-md border border-border/70 bg-background/80 px-3 py-2 text-xs shadow-xs outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
+              ></textarea>
+            </div>
+            <div
+              class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between"
+            >
+              <p class="max-w-xs text-[0.6rem] leading-relaxed text-muted-foreground">
+                By sending this form you agree to be contacted regarding your inquiry.
+              </p>
+              <button
+                type="submit"
+                id="submitBtn"
+                class="inline-flex h-9 items-center justify-center gap-2 whitespace-nowrap rounded-md border border-border bg-foreground px-6 text-[0.7rem] font-medium uppercase tracking-[0.25em] text-background transition-colors hover:bg-background hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
+              >
+                Send message
+                <Icon name="arrow-right" class="h-3 w-3" />
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+  const form = document.getElementById('contactForm') as HTMLFormElement | null;
+  const submitBtn = document.getElementById('submitBtn') as HTMLButtonElement | null;
+
+  if (form && submitBtn) {
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const originalContent = submitBtn.innerHTML;
+      submitBtn.innerHTML = 'Sending...';
+      submitBtn.disabled = true;
+
+      const swal = (window as unknown as { Swal?: any }).Swal;
+      const dark = document.documentElement.classList.contains('dark');
+      const swalTheme = {
+        background: dark ? '#171717' : '#ffffff',
+        color: dark ? '#fafafa' : '#171717',
+        confirmButtonColor: dark ? '#fafafa' : '#171717',
+        confirmButtonText: 'Close',
+      };
+
+      try {
+        const response = await fetch('https://formsubmit.co/ajax/rey.devp@gmail.com', {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const data = await response.json();
+
+        if (!(data.success === 'true' || data.success === true)) {
+          throw new Error('Failed to send');
+        }
+
+        swal?.fire({
+          title: 'Message sent',
+          text: 'Thanks! I will get back to you soon.',
+          icon: 'success',
+          ...swalTheme,
+        });
+        form.reset();
+      } catch {
+        swal?.fire({
+          title: 'Something went wrong',
+          text: 'Please check your connection and try again.',
+          icon: 'error',
+          ...swalTheme,
+        });
+      } finally {
+        submitBtn.innerHTML = originalContent;
+        submitBtn.disabled = false;
+      }
+    });
+  }
+</script>

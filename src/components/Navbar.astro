@@ -1,0 +1,152 @@
+---
+import { base } from '../utils/url';
+
+const links = [
+  { label: 'About', href: `${base}#about` },
+  { label: 'Skills', href: `${base}#skills` },
+  { label: 'Projects', href: `${base}#projects` },
+  { label: 'Experience', href: `${base}#experience` },
+  { label: 'Contact', href: `${base}#contact` },
+];
+---
+
+<header class="nav-enter sticky top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-xl">
+  <div
+    class="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6 lg:px-0"
+  >
+    <a href={base} class="flex items-center gap-3">
+      <span
+        class="flex size-8 shrink-0 items-center justify-center rounded-full border border-border/70 bg-muted text-[0.6rem] font-medium uppercase tracking-[0.15em] text-foreground/70"
+        aria-hidden="true">RA</span
+      >
+      <span class="flex flex-col text-[0.65rem] uppercase tracking-[0.25em]">
+        <span class="leading-none text-muted-foreground">Raihan</span>
+        <span class="leading-none text-foreground">Portfolio</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-6 text-[0.65rem] font-medium uppercase tracking-[0.25em] md:flex" aria-label="Main">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            class="text-muted-foreground transition-colors hover:text-foreground"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="theme-toggle"
+        type="button"
+        class="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-border/60 bg-background/60 backdrop-blur-sm transition-colors hover:bg-accent hover:text-accent-foreground"
+        aria-label="Toggle color theme"
+      >
+        <!-- moon: shown in light mode -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="absolute h-4 w-4 rotate-0 scale-100 transition-all duration-300 dark:-rotate-90 dark:scale-0"
+          aria-hidden="true"
+          ><path
+            d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+          ></path></svg
+        >
+        <!-- sun: shown in dark mode -->
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="absolute h-4 w-4 rotate-90 scale-0 transition-all duration-300 dark:rotate-0 dark:scale-100"
+          aria-hidden="true"
+          ><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"
+          ></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path
+            d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path
+            d="m19.07 4.93-1.41 1.41"></path></svg
+        >
+      </button>
+
+      <a
+        href={`${base}#contact`}
+        class="hidden h-9 items-center justify-center rounded-md border border-border/70 bg-background/60 px-3 text-[0.65rem] font-medium uppercase tracking-[0.25em] transition-colors hover:bg-foreground hover:text-background md:inline-flex"
+        >Let's talk</a
+      >
+
+      <button
+        id="menu-toggle"
+        type="button"
+        class="flex h-9 w-9 items-center justify-center rounded-full border border-border/60 bg-background/60 md:hidden"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="h-4 w-4"
+          aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"
+          ></path></svg
+        >
+      </button>
+    </div>
+  </div>
+
+  <nav
+    id="mobile-menu"
+    class="hidden border-t border-border/60 md:hidden"
+    aria-label="Mobile"
+  >
+    <ul class="mx-auto max-w-5xl px-4 py-2">
+      {
+        links.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              class="block border-b border-border/40 py-3 text-[0.7rem] uppercase tracking-[0.25em] text-muted-foreground transition-colors last:border-b-0 hover:text-foreground"
+            >
+              {link.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>
+
+<script>
+  const themeToggle = document.getElementById('theme-toggle');
+  themeToggle?.addEventListener('click', () => {
+    const isDark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  });
+
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  menuToggle?.addEventListener('click', () => {
+    const open = mobileMenu?.classList.toggle('hidden') === false;
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+</script>

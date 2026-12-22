@@ -1,0 +1,148 @@
+---
+import { Image } from 'astro:assets';
+import profile from '../assets/profile.jpeg';
+import Icon from './Icon.astro';
+import { site, socials } from '../data/site';
+import { base } from '../utils/url';
+---
+
+<section
+  id="about"
+  class="border-b border-border/60 bg-gradient-to-b from-background via-background to-muted/40"
+>
+  <div
+    class="mx-auto flex max-w-5xl flex-col gap-10 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:px-0 lg:py-20"
+  >
+    <div class="flex-1 space-y-6">
+      <div
+        class="inline-flex items-center gap-2 rounded-full border border-border/70 bg-background/80 px-3 py-1 text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground backdrop-blur"
+        data-reveal
+      >
+        <span class="h-1 w-1 rounded-full bg-foreground"></span>
+        {site.availability}
+      </div>
+
+      <div class="space-y-3">
+        <h1
+          class="text-3xl font-medium uppercase tracking-[0.15em] text-foreground sm:text-4xl"
+          data-reveal
+          style="--reveal-delay: 60ms"
+        >
+          Hello, I am <span class="inline-block font-mono opacity-60">{site.name}</span>
+        </h1>
+        <h2
+          class="text-sm font-medium uppercase tracking-[0.3em] text-muted-foreground"
+          data-reveal
+          style="--reveal-delay: 120ms"
+        >
+          {site.role}<span class="animate-pulse">_</span>
+        </h2>
+        <p class="max-w-xl text-sm leading-relaxed text-muted-foreground" data-reveal style="--reveal-delay: 180ms">
+          {site.description}
+        </p>
+      </div>
+
+      <div
+        class="flex flex-wrap items-center gap-2 text-[0.7rem] uppercase tracking-[0.2em]"
+        data-reveal
+        style="--reveal-delay: 240ms"
+      >
+        <span
+          class="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-3 py-1 text-foreground"
+        >
+          <Icon name="map-pin" class="h-3 w-3" />
+          {site.location}
+        </span>
+        <span
+          class="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-3 py-1 text-foreground"
+        >
+          <Icon name="briefcase" class="h-3 w-3" />
+          {site.availability}
+        </span>
+      </div>
+
+      <div
+        class="flex flex-wrap items-center gap-3 text-[0.7rem] uppercase tracking-[0.2em]"
+        data-reveal
+        style="--reveal-delay: 300ms"
+      >
+        <a
+          href="#projects"
+          class="group inline-flex h-9 items-center gap-2 rounded-md border border-border bg-foreground px-5 font-medium text-background transition-colors hover:bg-background hover:text-foreground"
+        >
+          View Projects
+          <Icon
+            name="arrow-up-right"
+            class="h-3 w-3 transition-transform group-hover:-translate-y-px group-hover:translate-x-px"
+          />
+        </a>
+        <a
+          href={`${base}${site.resumePath}`}
+          class="inline-flex h-9 items-center gap-2 rounded-md border border-border/70 bg-background/60 px-4 font-medium text-foreground transition-colors hover:bg-foreground hover:text-background"
+        >
+          Download CV
+          <Icon name="download" class="h-3 w-3" />
+        </a>
+        <div class="flex items-center gap-2 text-muted-foreground">
+          {
+            socials.map((social) => (
+              <a
+                href={social.href}
+                target={social.href.startsWith('mailto:') ? undefined : '_blank'}
+                rel="noreferrer"
+                class="flex h-8 w-8 items-center justify-center rounded-full border border-border/80 bg-background/70 transition hover:-translate-y-px hover:bg-foreground hover:text-background"
+                aria-label={social.label}
+              >
+                <Icon name={social.icon} class="h-3.5 w-3.5" />
+                <span class="sr-only">{social.label}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="flex-1" data-reveal="right" style="--reveal-delay: 200ms">
+      <div
+        class="relative flex flex-col gap-6 overflow-hidden rounded-xl border border-border/70 bg-background/80 p-6 shadow-[0_0_120px_rgba(0,0,0,0.14)]"
+      >
+        <div
+          class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.08),transparent_55%),radial-gradient(circle_at_bottom,rgba(0,0,0,0.45),transparent_60%)]"
+        >
+        </div>
+        <div class="relative flex flex-col gap-6 sm:flex-row sm:items-center">
+          <div class="flex flex-col items-center gap-3 sm:items-start">
+            <Image
+              src={profile}
+              alt={`Portrait of ${site.name}`}
+              widths={[64, 128]}
+              sizes="64px"
+              class="h-16 w-16 rounded-full border border-border/70 bg-muted/40 object-cover"
+            />
+            <div
+              class="text-center text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground sm:text-left"
+            >
+              <div class="font-medium text-foreground">{site.firstName}</div>
+              <div>Based in Bandung</div>
+            </div>
+          </div>
+          <div class="flex-1 space-y-4">
+            <p class="text-xs leading-relaxed text-muted-foreground">{site.bio}</p>
+            <div
+              class="grid grid-cols-3 gap-3 text-[0.6rem] uppercase tracking-[0.2em] text-muted-foreground"
+            >
+              {
+                site.stats.map((stat) => (
+                  <div class="space-y-1">
+                    <div class="text-[0.6rem] text-muted-foreground">{stat.label}</div>
+                    <div class="text-foreground">{stat.value}</div>
+                  </div>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
