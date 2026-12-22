@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import { projects } from '../../data/site';
+import { base } from '../../utils/url';
 
 export function getStaticPaths() {
   return projects.map((project, index) => ({
@@ -14,7 +15,6 @@ export function getStaticPaths() {
 }
 
 const { project, next } = Astro.props;
-const base = import.meta.env.BASE_URL;
 ---
 
 <BaseLayout title={`${project.title} | Raihan Aditya Hermawan`} description={project.description}>
@@ -63,24 +63,30 @@ const base = import.meta.env.BASE_URL;
 
         <div class="space-y-3">
           <h2 class="heading-editorial">Links</h2>
-          <a
-            href={project.link.href}
-            target="_blank"
-            rel="noreferrer"
-            class="group inline-flex h-9 items-center gap-2 rounded-md border border-border bg-foreground px-5 text-[0.7rem] font-medium uppercase tracking-[0.25em] text-background transition-colors hover:bg-background hover:text-foreground"
-          >
-            {project.link.label}
-            <Icon
-              name="arrow-up-right"
-              class="h-3 w-3 transition-transform group-hover:-translate-y-px group-hover:translate-x-px"
-            />
-          </a>
+          {project.link ? (
+            <a
+              href={project.link.href}
+              target="_blank"
+              rel="noreferrer"
+              class="group inline-flex h-9 items-center gap-2 rounded-md border border-border bg-foreground px-5 text-[0.7rem] font-medium uppercase tracking-[0.25em] text-background transition-colors hover:bg-background hover:text-foreground"
+            >
+              {project.link.label}
+              <Icon
+                name="arrow-up-right"
+                class="h-3 w-3 transition-transform group-hover:-translate-y-px group-hover:translate-x-px"
+              />
+            </a>
+          ) : (
+            <p class="max-w-md text-xs leading-relaxed text-muted-foreground">
+              Source code and details are confidential under NDA.
+            </p>
+          )}
         </div>
       </div>
 
       <aside class="space-y-4">
         <div class="rounded-xl border border-border/70 bg-background/80 p-4 text-[0.65rem] uppercase tracking-[0.2em] text-muted-foreground">
-          <div class="mb-2 text-muted-foreground/80">Project</div>
+          <div class="mb-2 text-muted-foreground">Project</div>
           <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <span>Type</span>
@@ -92,7 +98,7 @@ const base = import.meta.env.BASE_URL;
             </div>
             <div class="flex items-center justify-between gap-2">
               <span>Link</span>
-              <span class="text-foreground">{project.link.label}</span>
+              <span class="text-foreground">{project.link?.label ?? 'NDA'}</span>
             </div>
           </div>
         </div>

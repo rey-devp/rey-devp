@@ -11,7 +11,7 @@ import { experience } from '../data/site';
       description="A mix of academic projects, organizational work, and hands-on industry practice."
     />
 
-    <div class="relative">
+    <div class="relative" data-reveal-group>
       <div class="absolute bottom-0 left-2 top-0 hidden w-px bg-border/60 md:block"></div>
       <div class="space-y-8">
         {
@@ -24,17 +24,19 @@ import { experience } from '../data/site';
               </div>
               <div class="space-y-1">
                 <p class="text-[0.7rem] uppercase tracking-[0.25em] text-muted-foreground">
-                  {String(index + 1).padStart(2, '0')} · {item.period}
+                  {String(index + 1).padStart(2, '0')} · {item.kind} · {item.period}
                 </p>
                 <h3 class="text-sm font-medium uppercase tracking-[0.15em] text-foreground">
                   {item.role}
                 </h3>
-                <p class="text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground/80">
+                <p class="text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground">
                   {item.org}
                 </p>
-                <p class="max-w-xl text-[0.75rem] leading-relaxed text-muted-foreground">
-                  {item.description}
-                </p>
+                {item.description && (
+                  <p class="max-w-xl text-[0.75rem] leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                )}
               </div>
             </div>
           ))

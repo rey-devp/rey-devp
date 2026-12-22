@@ -2,15 +2,14 @@
 import Icon from './Icon.astro';
 import SectionHeader from './SectionHeader.astro';
 import { certificates } from '../data/site';
-
-const base = import.meta.env.BASE_URL;
+import { base } from '../utils/url';
 ---
 
 <section id="certificates" class="border-b border-border/60">
   <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-0 lg:py-14">
     <SectionHeader eyebrow="Certificates" title="Credentials" />
 
-    <div class="grid gap-4 md:grid-cols-2">
+    <div class="grid gap-4 md:grid-cols-2" data-reveal-group>
       {
         certificates.map((cert) => (
           <a
@@ -29,7 +28,7 @@ const base = import.meta.env.BASE_URL;
                   {cert.title}
                 </h3>
                 <p class="mt-1 text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground">
-                  {cert.issuer}
+                  {cert.issuer} · {cert.year}
                 </p>
                 <span class="mt-3 inline-block rounded-full border border-border/60 px-2 py-0.5 text-[0.6rem] uppercase tracking-[0.18em] text-muted-foreground">
                   {cert.category}
