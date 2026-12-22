@@ -1,18 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Capabilities from '../components/Capabilities.astro';
+import ProjectsPreview from '../components/ProjectsPreview.astro';
+import ProcessTimeline from '../components/ProcessTimeline.astro';
+import Certificates from '../components/Certificates.astro';
+import ContactSection from '../components/ContactSection.astro';
 ---
 
 <BaseLayout>
-  <section class="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-0">
-    <div class="space-y-4" data-reveal>
-      <p class="eyebrow">Phase 2 &middot; Scaffold check</p>
-      <h1 class="text-3xl font-medium uppercase tracking-[0.15em] text-foreground sm:text-4xl">
-        Design system ready
-      </h1>
-      <p class="max-w-xl text-sm leading-relaxed text-muted-foreground">
-        Monochrome tokens, Space Grotesk typography, sticky navbar with theme toggle, and
-        reveal-on-scroll are wired up. Sections will land in the next phase.
-      </p>
-    </div>
-  </section>
+  <Hero />
+  <Capabilities />
+  <ProjectsPreview />
+  <ProcessTimeline />
+  <Certificates />
+  <ContactSection />
 </BaseLayout>

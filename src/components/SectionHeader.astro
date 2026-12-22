@@ -1,0 +1,44 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  description?: string;
+  link?: { label: string; href: string };
+}
+
+const { eyebrow, title, description, link } = Astro.props;
+---
+
+<div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+  <div class="space-y-2">
+    <p class="eyebrow">{eyebrow}</p>
+    <h2 class="heading-editorial">{title}</h2>
+  </div>
+  <div class="flex items-end gap-6">
+    {description && <p class="max-w-sm text-[0.7rem] leading-relaxed text-muted-foreground">{description}</p>}
+    {
+      link && (
+        <a
+          href={link.href}
+          class="group inline-flex items-center gap-2 text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground transition-colors hover:text-foreground"
+        >
+          {link.label}
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="h-3 w-3 transition-transform group-hover:-translate-y-px group-hover:translate-x-px"
+            aria-hidden="true"
+          >
+            <path d="M7 7h10v10" />
+            <path d="M7 17 17 7" />
+          </svg>
+        </a>
+      )
+    }
+  </div>
+</div>
