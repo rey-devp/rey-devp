@@ -1,13 +1,13 @@
-# Hi there 👋, I'm Raihan Aditya Hermawan!
+# Hi there, I'm Raihan Aditya Hermawan!
 
 **Applied Bachelor of Informatics Engineering student at Universitas Logistik dan Bisnis Internasional (ULBI)** in Bandung, building full-stack web products with Go, React, and MongoDB.
 
-- 🚀 **Shipped:** Four featured projects spanning conversational UI, enterprise web systems, LLM-powered tooling, and computer vision.
-- 💡 **Past impact:** Multimedia intern at Percetakan Attaya (2022) and Public Relations staff for ULBI's Department Orientation (2025 – early 2026).
-- 🧩 **Currently exploring:** Agentic AI for developer tooling, real-time computer vision, and secure full-stack architecture.
-- 📜 **Certified in:** Go fundamentals (Codecademy, 2025) and Java programming (Oracle Academy, 2024).
-- 🎯 **Open to collaboration:** Backend engineering, full-stack web, and AI-powered developer tools.
-- 📩 **Reach me out**
+- **Shipped:** Four featured projects spanning conversational UI, enterprise web systems, LLM-powered tooling, and computer vision.
+- **Past impact:** Multimedia intern at Percetakan Attaya (2022) and Public Relations staff for ULBI's Department Orientation (2025 – early 2026).
+- **Currently exploring:** Agentic AI for developer tooling, real-time computer vision, and secure full-stack architecture.
+- **Certified in:** Go fundamentals (Codecademy, 2025) and Java programming (Oracle Academy, 2024).
+- **Open to collaboration:** Backend engineering, full-stack web, and AI-powered developer tools.
+- **Reach me out**
 
 <div align="center">
 
@@ -17,7 +17,7 @@
 
 ---
 
-❤️ **Tech Stack**
+**Tech Stack**
 
 <p>
   <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/go/go-original.svg" height="40" alt="Go" />
@@ -35,7 +35,7 @@
 
 ---
 
-📊 **GitHub Stats**
+**GitHub Stats**
 
 <p>
   <img height="165" src="https://github-readme-stats.vercel.app/api?username=rey-devp&show_icons=true&theme=dark&hide_border=true" alt="Raihan's GitHub stats" />
@@ -46,12 +46,12 @@
 
 ---
 
-⚡ **Highlighted Engineering Works**
+**Highlighted Engineering Works**
 
-- 🤖 **Chatbot Kawai** — *Built an interactive web-based chatbot interface that handles user interactions intelligently and responsively.* (`React.js` `REST API`)
-- 🏢 **Internal Web Application** *(NDA)* — *Developed and integrated frontend and backend modules for an internal enterprise web system focused on structured data management, secure API communication, and operational efficiency.* (`Full-Stack Web` `REST API` `Database`)
-- 🧠 **Database Querier** — *Built an agentic AI application powered by the Gemini free tier that translates natural-language prompts into executable database queries for autonomous data retrieval.* (`LLM` `Go` `MongoDB` `API`)
-- ✋ **Hand Tracking** — *Built a real-time hand tracking application that detects hand landmarks and gestures from webcam input for interactive control.* (`Computer Vision` `Hand Detection`)
+- **Chatbot Kawai** — *Built an interactive web-based chatbot interface that handles user interactions intelligently and responsively.* (`React.js` `REST API`)
+- **Internal Web Application** *(NDA)* — *Developed and integrated frontend and backend modules for an internal enterprise web system focused on structured data management, secure API communication, and operational efficiency.* (`Full-Stack Web` `REST API` `Database`)
+- **Database Querier** — *Built an agentic AI application powered by the Gemini free tier that translates natural-language prompts into executable database queries for autonomous data retrieval.* (`LLM` `Go` `MongoDB` `API`)
+- **Hand Tracking** — *Built a real-time hand tracking application that detects hand landmarks and gestures from webcam input for interactive control.* (`Computer Vision` `Hand Detection`)
 
 ---
 
