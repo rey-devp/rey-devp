@@ -44,6 +44,7 @@ export const skillGroups = [
 
 export const projects = [
   {
+    slug: 'chatbot-kawai',
     title: 'Chatbot Kawai',
     description:
       'An interactive web-based chatbot interface built to serve user interactions smartly and responsively.',
@@ -51,6 +52,7 @@ export const projects = [
     link: { label: 'Live Demo', href: 'https://kawai-frontend.vercel.app/' },
   },
   {
+    slug: 'lumyena-store',
     title: 'Webstore LumYena Store',
     description:
       'An e-commerce platform for managing products and sales with an efficient data management system.',
