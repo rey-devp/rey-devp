@@ -1,19 +1,18 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Raihan Aditya Hermawan | Portfolio</title>
-  </head>
-  <body class="min-h-screen bg-white font-sans text-neutral-900 antialiased">
-    <main class="mx-auto flex min-h-screen max-w-5xl items-center justify-center px-4">
-      <div class="text-center">
-        <p class="text-[0.7rem] uppercase tracking-[0.3em] text-neutral-500">Scaffold check</p>
-        <h1 class="mt-2 text-2xl font-medium uppercase tracking-[0.2em]">Astro + Tailwind ready</h1>
-      </div>
-    </main>
-  </body>
-</html>
+<BaseLayout>
+  <section class="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-0">
+    <div class="space-y-4" data-reveal>
+      <p class="eyebrow">Phase 2 &middot; Scaffold check</p>
+      <h1 class="text-3xl font-medium uppercase tracking-[0.15em] text-foreground sm:text-4xl">
+        Design system ready
+      </h1>
+      <p class="max-w-xl text-sm leading-relaxed text-muted-foreground">
+        Monochrome tokens, Space Grotesk typography, sticky navbar with theme toggle, and
+        reveal-on-scroll are wired up. Sections will land in the next phase.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
