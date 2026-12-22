@@ -68,6 +68,6 @@
 
 *Raihan Aditya Hermawan builds full-stack web systems with clean architecture, secure APIs, and interfaces that stay calm under real data.*
 
-[![PORTFOLIO WEBSITE](https://img.shields.io/badge/PORTFOLIO%20WEBSITE-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://rey-devp.github.io/rey-devp/)
+[![PORTFOLIO WEBSITE](https://img.shields.io/badge/PORTFOLIO%20WEBSITE-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://rey-devp.vercel.app/)
 
 </div>
